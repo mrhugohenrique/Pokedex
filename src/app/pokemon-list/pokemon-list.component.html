@@ -1,3 +1,64 @@
-<app-pokemon-card
-  *ngFor="let pokemon of pokemonService.pokemons"
-  [pokemon]="pokemon"></app-pokemon-card>
+<section class="catalog-section">
+  <header class="catalog-header">
+    <div>
+      <p class="catalog-eyebrow">Registro Nacional · Geração I</p>
+      <h1 class="catalog-title">Catálogo de Kanto</h1>
+    </div>
+    <p class="catalog-summary">
+      {{ pokemonService.filteredPokemons.length }} de {{ pokemonService.pokemons.length || 151 }} espécies
+    </p>
+  </header>
+
+  <div class="type-strip" role="group" aria-label="Filtrar por tipo">
+    <button
+      type="button"
+      class="type-pill"
+      [class.is-active]="!pokemonService.selectedType"
+      (click)="pokemonService.setType('')"
+    >
+      Todos
+    </button>
+    <button
+      type="button"
+      *ngFor="let type of typeFilters"
+      class="type-pill"
+      [class.is-active]="pokemonService.selectedType === type"
+      (click)="pokemonService.setType(type)"
+    >
+      {{ type }}
+    </button>
+  </div>
+
+  <div *ngIf="pokemonService.loading" class="pokemon-grid" aria-busy="true">
+    <div class="skeleton-card" *ngFor="let _ of skeletons"></div>
+  </div>
+
+  <ng-container *ngIf="!pokemonService.loading">
+    <div *ngIf="pokemonService.filteredPokemons.length > 0; else emptyState">
+      <div class="pokemon-grid">
+        <app-pokemon-card
+          *ngFor="let pokemon of pokemonService.filteredPokemons | paginate: { itemsPerPage: itemsPerPage, currentPage: page }"
+          [pokemon]="pokemon"
+        ></app-pokemon-card>
+      </div>
+
+      <div class="pagination-bar" *ngIf="pokemonService.filteredPokemons.length > itemsPerPage">
+        <pagination-controls
+          (pageChange)="page = $event"
+          previousLabel="Anterior"
+          nextLabel="Próxima"
+        ></pagination-controls>
+      </div>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <p class="empty-state__title">Nenhum Pokémon encontrado</p>
+        <p class="empty-state__desc">Tente ajustar a busca ou limpar o filtro de tipo.</p>
+        <button type="button" class="empty-state__btn" (click)="pokemonService.clearFilters()">
+          Limpar filtros
+        </button>
+      </div>
+    </ng-template>
+  </ng-container>
+</section>

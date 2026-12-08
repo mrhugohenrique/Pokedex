@@ -1,19 +1,84 @@
-<div class="pokemon-info">
-    <div class="pokemon-info__image">
-  
-      <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/025.png" alt="Pokemon image">
-  
-    </div>
-    <div class="pokemon-info__number">
-      Nº n
-    </div>
-    <div class="pokemon-info__name">
-      n
-    </div>
-    <div class="pokemon-info__types">
-  
-      <div class="pokemon-info__type" >
-        Nº
-      </div>
+<section class="detail-page">
+  <div class="detail-nav">
+    <a class="back-link" routerLink="/">← Voltar para o catálogo</a>
+
+    <div class="pager" *ngIf="pokemon">
+      <a
+        class="pager-btn"
+        *ngIf="pokemon.number > 1"
+        [routerLink]="['/pokemon', pokemon.number - 1]"
+      >
+        ← #{{ pokemon.number - 1 }}
+      </a>
+      <a
+        class="pager-btn"
+        *ngIf="pokemon.number < 151"
+        [routerLink]="['/pokemon', pokemon.number + 1]"
+      >
+        #{{ pokemon.number + 1 }} →
+      </a>
     </div>
   </div>
+
+  <div *ngIf="loading" class="state-box">Carregando registro do Pokémon...</div>
+
+  <div *ngIf="!loading && (error || !pokemon)" class="state-box">
+    <p>Não foi possível carregar este Pokémon.</p>
+    <a class="back-btn" routerLink="/">Ir para a listagem</a>
+  </div>
+
+  <article *ngIf="!loading && pokemon" class="specimen-card">
+    <div class="specimen-artwork">
+      <span class="specimen-number">#{{ getPokemonNumber(pokemon) }}</span>
+      <img
+        [src]="getPokemonImage(pokemon)"
+        [alt]="pokemon.name"
+        (error)="onImageError($event)"
+      />
+    </div>
+
+    <div class="specimen-data">
+      <header class="specimen-header">
+        <p class="specimen-label">Ficha Técnica · Kanto</p>
+        <h1 class="specimen-name">{{ pokemon.name }}</h1>
+        <div class="specimen-types">
+          <span
+            *ngFor="let type of pokemon.types"
+            class="type-badge"
+            [ngClass]="'type-badge--' + type"
+          >
+            {{ type }}
+          </span>
+        </div>
+      </header>
+
+      <dl class="metrics-grid">
+        <div class="metric-item">
+          <dt>Altura</dt>
+          <dd>{{ pokemon.height ? (pokemon.height / 10 | number: '1.1-1') + ' m' : '—' }}</dd>
+        </div>
+        <div class="metric-item">
+          <dt>Peso</dt>
+          <dd>{{ pokemon.weight ? (pokemon.weight / 10 | number: '1.1-1') + ' kg' : '—' }}</dd>
+        </div>
+        <div class="metric-item metric-item--wide">
+          <dt>Habilidades</dt>
+          <dd class="abilities-text">
+            {{ pokemon.abilities?.join(', ') || '—' }}
+          </dd>
+        </div>
+      </dl>
+
+      <div class="stats-block" *ngIf="pokemon.stats?.length">
+        <h2 class="stats-title">Atributos Base</h2>
+        <div class="stat-row" *ngFor="let stat of pokemon.stats">
+          <span class="stat-name">{{ stat.name }}</span>
+          <span class="stat-value">{{ stat.value }}</span>
+          <div class="stat-track">
+            <div class="stat-fill" [style.width.%]="statPercent(stat.value)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

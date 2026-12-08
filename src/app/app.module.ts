@@ -1,17 +1,16 @@
-import { NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
-
+import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { BrowserModule } from '@angular/platform-browser';
 import { NgxPaginationModule } from 'ngx-pagination';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { PokemonCardComponent } from './pokemon-card/pokemon-card.component';
-import { PokemonService } from 'src/services/pokemon.service';
 import { HeadersComponent } from './headers/headers.component';
+import { PokemonCardComponent } from './pokemon-card/pokemon-card.component';
 import { PokemonInfoComponent } from './pokemon-info/pokemon-info.component';
-import { RouterModule } from '@angular/router';
 import { PokemonListComponent } from './pokemon-list/pokemon-list.component';
+import { PokemonService } from 'src/services/pokemon.service';
 
 @NgModule({
   declarations: [
@@ -19,29 +18,16 @@ import { PokemonListComponent } from './pokemon-list/pokemon-list.component';
     PokemonCardComponent,
     HeadersComponent,
     PokemonInfoComponent,
-    PokemonListComponent
+    PokemonListComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
+    FormsModule,
     NgxPaginationModule,
-    RouterModule,
-    
   ],
-  providers: [
-    PokemonService
-  ],
-
-  exports: [
-    
-    PokemonInfoComponent,
-    PokemonCardComponent,
-    HeadersComponent,
-    AppComponent,
-    PokemonListComponent
-  ],
-
-  bootstrap: [AppComponent]
+  providers: [PokemonService],
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

@@ -1,32 +1,31 @@
-  <main>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" routerLink="/" (click)="pokemonService.clearFilters()">
+      <svg class="brand__mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
+        <path d="M2.5 12h7m5 0h7" stroke="currentColor" stroke-width="1.8" />
+        <circle cx="12" cy="12" r="2.5" stroke="#dc2626" stroke-width="1.8" />
+      </svg>
+      <span class="brand__title">Pokédex</span>
+      <span class="brand__region">Kanto · #001–151</span>
+    </a>
 
-
-    <nav class="navbar navbar-expand navbar-dark bg-dark" aria-label="Second navbar example">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#">Pokedex</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample02"
-          aria-controls="navbarsExample02" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarsExample02">
-          <ul class="navbar-nav me-auto">
-            <li class="nav-item">
-              <a class="nav-link active" [routerLink]="['/home']">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" [routerLink]="['/info']">Link</a>
-            </li>
-          </ul>
-          <form>
-            <input class="form-control" type="text" placeholder="Search" aria-label="Search">
-          </form>
-        </div>
-      </div>
-    </nav>
-
-
-
-
-
-  </main>
+    <div class="header-search">
+      <svg class="header-search__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7.5" />
+        <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+      </svg>
+      <input
+        type="search"
+        class="header-search__input"
+        placeholder="Buscar por nome ou #número..."
+        aria-label="Buscar Pokémon por nome ou número"
+        [value]="pokemonService.searchTerm"
+        (input)="onSearchInput($event)"
+      />
+      <span class="header-search__count" aria-live="polite">
+        {{ pokemonService.filteredPokemons.length }}
+      </span>
+    </div>
+  </div>
+</header>

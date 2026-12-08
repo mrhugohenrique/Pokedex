@@ -1,3 +1,117 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+:root {
+  --bg: #f6f4ef;
+  --bg-subtle: #edeae2;
+  --surface: #ffffff;
+  --border: #e5e0d6;
+  --border-strong: #cfc7b8;
+  --text: #18181b;
+  --muted: #52525b;
+  --subtle: #71717a;
+  --accent: #dc2626;
+  --accent-soft: #fef2f2;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
-@import '~bootstrap/dist/css/bootstrap.min.css';
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ngx-pagination {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+.ngx-pagination li {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.ngx-pagination li a,
+.ngx-pagination li button {
+  padding: 6px 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ngx-pagination .current {
+  padding: 6px 12px;
+  background: var(--text) !important;
+  border-color: var(--text);
+  color: var(--surface) !important;
+  font-weight: 600;
+}
+
+.ngx-pagination .disabled {
+  opacity: 0.45;
+  padding: 6px 12px;
+}
+
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  border: 1px solid transparent;
+}
+
+.type-badge--grass { background: #e8f5e9; color: #1b5e20; border-color: #c8e6c9; }
+.type-badge--poison { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+.type-badge--fire { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+.type-badge--water { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+.type-badge--bug { background: #ecfccb; color: #3f6212; border-color: #d9f99d; }
+.type-badge--normal { background: #f4f4f5; color: #3f3f46; border-color: #e4e4e7; }
+.type-badge--electric { background: #fef9c3; color: #854d0e; border-color: #fef08a; }
+.type-badge--ground { background: #fef3c7; color: #78350f; border-color: #fde68a; }
+.type-badge--fairy { background: #fce7f3; color: #9d174d; border-color: #fbcfe8; }
+.type-badge--fighting { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.type-badge--psychic { background: #fae8ff; color: #86198f; border-color: #f5d0fe; }
+.type-badge--rock { background: #f5f0e6; color: #57432a; border-color: #e6dcc8; }
+.type-badge--ghost { background: #ede9fe; color: #4c1d95; border-color: #ddd6fe; }
+.type-badge--ice { background: #cffafe; color: #155e75; border-color: #a5f3fc; }
+.type-badge--dragon { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+.type-badge--dark { background: #e7e5e4; color: #292524; border-color: #d6d3d1; }
+.type-badge--steel { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+.type-badge--flying { background: #eef2ff; color: #4338ca; border-color: #e0e7ff; }
+
