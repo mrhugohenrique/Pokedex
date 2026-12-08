@@ -1,4 +1,4 @@
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
@@ -12,22 +12,15 @@ import { PokemonInfoComponent } from './pokemon-info/pokemon-info.component';
 import { PokemonListComponent } from './pokemon-list/pokemon-list.component';
 import { PokemonService } from 'src/services/pokemon.service';
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    PokemonCardComponent,
-    HeadersComponent,
-    PokemonInfoComponent,
-    PokemonListComponent,
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule,
-    FormsModule,
-    NgxPaginationModule,
-  ],
-  providers: [PokemonService],
-  bootstrap: [AppComponent],
-})
+@NgModule({ declarations: [
+        AppComponent,
+        PokemonCardComponent,
+        HeadersComponent,
+        PokemonInfoComponent,
+        PokemonListComponent,
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        AppRoutingModule,
+        FormsModule,
+        NgxPaginationModule], providers: [PokemonService, provideHttpClient(withXhr(), withInterceptorsFromDi())] })
 export class AppModule {}

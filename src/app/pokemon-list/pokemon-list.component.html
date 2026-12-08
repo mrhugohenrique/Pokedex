@@ -15,43 +15,50 @@
       class="type-pill"
       [class.is-active]="!pokemonService.selectedType"
       (click)="pokemonService.setType('')"
-    >
+      >
       Todos
     </button>
-    <button
-      type="button"
-      *ngFor="let type of typeFilters"
-      class="type-pill"
-      [class.is-active]="pokemonService.selectedType === type"
-      (click)="pokemonService.setType(type)"
-    >
-      {{ type }}
-    </button>
+    @for (type of typeFilters; track type) {
+      <button
+        type="button"
+        class="type-pill"
+        [class.is-active]="pokemonService.selectedType === type"
+        (click)="pokemonService.setType(type)"
+        >
+        {{ type }}
+      </button>
+    }
   </div>
 
-  <div *ngIf="pokemonService.loading" class="pokemon-grid" aria-busy="true">
-    <div class="skeleton-card" *ngFor="let _ of skeletons"></div>
-  </div>
-
-  <ng-container *ngIf="!pokemonService.loading">
-    <div *ngIf="pokemonService.filteredPokemons.length > 0; else emptyState">
-      <div class="pokemon-grid">
-        <app-pokemon-card
-          *ngFor="let pokemon of pokemonService.filteredPokemons | paginate: { itemsPerPage: itemsPerPage, currentPage: page }"
-          [pokemon]="pokemon"
-        ></app-pokemon-card>
-      </div>
-
-      <div class="pagination-bar" *ngIf="pokemonService.filteredPokemons.length > itemsPerPage">
-        <pagination-controls
-          (pageChange)="page = $event"
-          previousLabel="Anterior"
-          nextLabel="Próxima"
-        ></pagination-controls>
-      </div>
+  @if (pokemonService.loading) {
+    <div class="pokemon-grid" aria-busy="true">
+      @for (_ of skeletons; track _) {
+        <div class="skeleton-card"></div>
+      }
     </div>
+  }
 
-    <ng-template #emptyState>
+  @if (!pokemonService.loading) {
+    @if (pokemonService.filteredPokemons.length > 0) {
+      <div>
+        <div class="pokemon-grid">
+          @for (pokemon of pokemonService.filteredPokemons | paginate: { itemsPerPage: itemsPerPage, currentPage: page }; track pokemon) {
+            <app-pokemon-card
+              [pokemon]="pokemon"
+            ></app-pokemon-card>
+          }
+        </div>
+        @if (pokemonService.filteredPokemons.length > itemsPerPage) {
+          <div class="pagination-bar">
+            <pagination-controls
+              (pageChange)="page = $event"
+              previousLabel="Anterior"
+              nextLabel="Próxima"
+            ></pagination-controls>
+          </div>
+        }
+      </div>
+    } @else {
       <div class="empty-state">
         <p class="empty-state__title">Nenhum Pokémon encontrado</p>
         <p class="empty-state__desc">Tente ajustar a busca ou limpar o filtro de tipo.</p>
@@ -59,6 +66,6 @@
           Limpar filtros
         </button>
       </div>
-    </ng-template>
-  </ng-container>
+    }
+  }
 </section>
