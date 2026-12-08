@@ -1,11 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { PokemonService } from 'src/services/pokemon.service';
 
 @Component({
-  selector: 'app-headers',
-  templateUrl: './headers.component.html',
-  styleUrls: ['./headers.component.scss'],
+    selector: 'app-headers',
+    templateUrl: './headers.component.html',
+    styleUrls: ['./headers.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class HeadersComponent {
   constructor(

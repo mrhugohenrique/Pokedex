@@ -1,24 +1,26 @@
-<a class="pokemon-card" *ngIf="pokemon" [routerLink]="['/pokemon', pokemon.number]">
-  <div class="pokemon-card__stage">
-    <span class="pokemon-card__number">#{{ getPokemonNumber(pokemon) }}</span>
-    <img
-      [src]="getPokemonImage(pokemon)"
-      [alt]="pokemon.name"
-      loading="lazy"
-      (error)="onImageError($event)"
-    />
-  </div>
-
-  <div class="pokemon-card__body">
-    <h2 class="pokemon-card__name">{{ pokemon.name }}</h2>
-    <div class="pokemon-card__types">
-      <span
-        *ngFor="let type of pokemon.types"
-        class="type-badge"
-        [ngClass]="'type-badge--' + type"
-      >
-        {{ type }}
-      </span>
+@if (pokemon) {
+  <a class="pokemon-card" [routerLink]="['/pokemon', pokemon.number]">
+    <div class="pokemon-card__stage">
+      <span class="pokemon-card__number">#{{ getPokemonNumber(pokemon) }}</span>
+      <img
+        [src]="getPokemonImage(pokemon)"
+        [alt]="pokemon.name"
+        loading="lazy"
+        (error)="onImageError($event)"
+        />
     </div>
-  </div>
-</a>
+    <div class="pokemon-card__body">
+      <h2 class="pokemon-card__name">{{ pokemon.name }}</h2>
+      <div class="pokemon-card__types">
+        @for (type of pokemon.types; track type) {
+          <span
+            class="type-badge"
+            [ngClass]="'type-badge--' + type"
+            >
+            {{ type }}
+          </span>
+        }
+      </div>
+    </div>
+  </a>
+}

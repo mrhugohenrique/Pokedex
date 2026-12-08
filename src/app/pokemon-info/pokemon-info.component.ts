@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { of, Subscription } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
@@ -6,9 +6,11 @@ import { getPokemonImage, getPokemonNumber, Pokemon } from 'src/model/pokemon';
 import { PokemonService } from 'src/services/pokemon.service';
 
 @Component({
-  selector: 'app-pokemon-info',
-  templateUrl: './pokemon-info.component.html',
-  styleUrls: ['./pokemon-info.component.scss'],
+    selector: 'app-pokemon-info',
+    templateUrl: './pokemon-info.component.html',
+    styleUrls: ['./pokemon-info.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PokemonInfoComponent implements OnInit, OnDestroy {
   public pokemon: Pokemon | null = null;
